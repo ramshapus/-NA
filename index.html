@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<title>مطلب بلس | لوحة التحكم</title>
+<style>
+:root{--bg:#111211;--panel:#1b1d1b;--panel2:#222522;--line:#343832;--bronze:#b58b59;--bronze2:#d0ad7c;--text:#f3f0e9;--muted:#a5a69f;--green:#83b99a;--red:#d68b83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#3b3022 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}.wrap{max-width:1080px;margin:auto;padding:24px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border:1px solid var(--bronze);border-radius:14px;display:grid;place-items:center;color:var(--bronze2);font-weight:bold;font-size:20px}.brand h1{font-size:20px;margin:0}.brand p{margin:5px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid #655139;color:var(--bronze2);border-radius:99px;padding:8px 12px;font-size:12px}
+.hero{background:linear-gradient(120deg,#25251f,#1a1c19 65%);border:1px solid var(--line);border-radius:22px;padding:25px;margin-bottom:18px}.eyebrow{color:var(--bronze2);font-size:12px;letter-spacing:.5px}.hero h2{font-size:27px;margin:10px 0}.hero p{color:var(--muted);line-height:1.8;margin:0;max-width:650px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 26px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:8px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 14px}.section-head h3{margin:0;font-size:18px}.section-head span{font-size:12px;color:var(--muted)}.features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.feature{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.feature h4{margin:0 0 6px;font-size:15px}.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.switch{appearance:none;width:48px;height:27px;background:#454943;border-radius:99px;position:relative;cursor:pointer;flex:none;transition:.2s}.switch:before{content:"";position:absolute;width:19px;height:19px;background:#eee;border-radius:50%;top:4px;right:4px;transition:.2s}.switch:checked{background:#8d6c43}.switch:checked:before{right:25px;background:#fff}.switch:disabled{opacity:.45;cursor:not-allowed}.status{font-size:11px;color:var(--muted);margin-top:8px}.status.on{color:var(--green)}.notice{margin-top:18px;padding:14px;border-radius:13px;background:#25231e;border:1px solid #51432f;color:#d8c6a8;font-size:12px;line-height:1.8}.footer{margin-top:28px;text-align:center;color:#777d74;font-size:11px}
+.login{max-width:430px;margin:9vh auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:25px}.login h2{margin:0 0 8px}.login p{color:var(--muted);font-size:13px;line-height:1.7}.login label{display:block;margin:18px 0 8px;font-size:13px}.login input{width:100%;background:#101210;border:1px solid var(--line);border-radius:12px;padding:14px;color:white;outline:none}.primary{width:100%;border:0;border-radius:12px;padding:14px;background:var(--bronze);color:#171512;font-weight:bold;cursor:pointer;margin-top:13px}.error{color:var(--red);font-size:12px;min-height:18px}.hidden{display:none!important}
+@media(max-width:650px){.wrap{padding:17px 13px 35px}.features{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:19px}.hero h2{font-size:23px}.pill{font-size:10px}}
+</style>
+</head>
+<body>
+<div id="loginView" class="login">
+  <div class="brand"><div class="logo">م</div><div><h1>مطلب بلس</h1><p>MOTLAB PLUS · MEMBER ACCESS</p></div></div>
+  <h2 style="margin-top:28px">مرحبًا بك</h2>
+  <p>أدخل كود الاشتراك للوصول إلى لوحة المميزات التجريبية.</p>
+  <label for="code">كود الاشتراك</label>
+  <input id="code" placeholder="مثال: MOTLAB-2027" autocomplete="off">
+  <button class="primary" onclick="login()">دخول لوحة التحكم</button>
+  <div id="error" class="error"></div>
+  <div class="status">نسخة عرض تجريبية — كود الدخول: MOTLAB-2027</div>
+</div>
+<div id="appView" class="hidden">
+  <div class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">م</div><div><h1>مطلب بلس</h1><p>لوحة إدارة المميزات</p></div></div>
+      <div style="display:flex;align-items:center;gap:9px"><span class="pill">اشتراك تجريبي</span><button onclick="logout()" style="background:none;border:1px solid var(--line);color:var(--muted);padding:8px 11px;border-radius:10px;cursor:pointer">خروج</button></div>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">MOTLAB PLUS CONTROL CENTER</div>
+      <h2>تحكم بمميزاتك من مكان واحد</h2>
+      <p>واجهة تجريبية لإدارة إعدادات المميزات وحالة الاشتراك. تفعيل الأزرار هنا يغيّر حالة العرض داخل هذه الصفحة فقط.</p>
+    </section>
+    <section class="stats">
+      <div class="stat"><small>حالة الاشتراك</small><strong style="color:var(--green)">نشط</strong></div>
+      <div class="stat"><small>المميزات المتاحة</small><strong>6</strong></div>
+      <div class="stat"><small>المميزات المفعلة</small><strong id="enabledCount">0</strong></div>
+    </section>
+    <div class="section-head"><h3>مميزات مطلب بلس</h3><span>تشغيل / إيقاف</span></div>
+    <div class="features" id="features"></div>
+    <div class="notice"><strong>تنبيه تقني:</strong> هذه لوحة واجهة تجريبية مستقلة. لا تتصل بتطبيق Snapchat ولا تغيّر إعداداته أو رسائله أو موقعه. أي تكامل مستقبلي يتطلب واجهات رسمية وصلاحيات معتمدة من Snap.</div>
+    <div class="footer">© 2027 MOTLAB PLUS · جميع الحقوق محفوظة</div>
+  </div>
+</div>
+<script>
+const items=[
+ ['مؤثرات الصوت','إعدادات مؤثرات صوتية للمحتوى قبل مشاركته'],
+ ['حفظ الصور والمقاطع','إدارة الوسائط التي يختار المستخدم حفظها'],
+ ['إعدادات الموقع','إعدادات مشاركة الموقع بموافقة المستخدم'],
+ ['سجل الرسائل','سجل محلي للمحتوى الذي يملكه المستخدم أو يصدّره'],
+ ['عداد ستريك مخصص','عداد عرض مستقل لا يغيّر عداد سناب الرسمي'],
+ ['إدارة القصص','أدوات لتنظيم القصص والمحتوى المصرح به']
+];
+const states=items.map(()=>false);
+function login(){const v=document.getElementById('code').value.trim();if(v.toUpperCase()==='MOTLAB-2027'){document.getElementById('loginView').classList.add('hidden');document.getElementById('appView').classList.remove('hidden');render()}else{document.getElementById('error').textContent='كود غير صحيح. استخدم كود العرض التجريبي MOTLAB-2027.'}}
+function logout(){document.getElementById('appView').classList.add('hidden');document.getElementById('loginView').classList.remove('hidden');document.getElementById('code').value=''}
+function render(){const root=document.getElementById('features');root.innerHTML='';items.forEach((it,i)=>{const el=document.createElement('div');el.className='feature';const info=document.createElement('div');const h=document.createElement('h4');h.textContent=it[0];const p=document.createElement('p');p.textContent=it[1];const s=document.createElement('div');s.className='status'+(states[i]?' on':'');s.textContent=states[i]?'مفعلة في هذه اللوحة':'متوقفة';info.append(h,p,s);const input=document.createElement('input');input.type='checkbox';input.className='switch';input.checked=states[i];input.setAttribute('aria-label','تفعيل '+it[0]);input.addEventListener('change',()=>{states[i]=input.checked;render()});el.append(info,input);root.append(el)});document.getElementById('enabledCount').textContent=states.filter(Boolean).length}
+document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+</script>
+</body>
+</html>
